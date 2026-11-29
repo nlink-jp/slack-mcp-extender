@@ -388,6 +388,27 @@ func TestALegacyAnswerToTheEraProbeIsLoggedAsTheFallback(t *testing.T) {
 	}
 }
 
+// Another request refused the same way is a failure, and the log says so:
+// the fallback message is for the era probe alone, which the Tracker names.
+func TestARefusalOfAnotherRequestIsNotLoggedAsTheFallback(t *testing.T) {
+	var rec recorder
+	srv := rec.server(t, func(w http.ResponseWriter, _ string) {
+		w.WriteHeader(http.StatusBadRequest)
+		fmt.Fprint(w, "JSON RPC not handled")
+	})
+	var logs syncBuffer
+	tr, _ := NewSSEClientTransport(srv.URL, WithLogf(logs.logf))
+	defer func() { _ = tr.Close() }()
+
+	_ = tr.Send([]byte(`{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{` + modernMeta + `}}`))
+	if got := receiveWithin(t, tr, time.Second); !strings.Contains(got, "-32603") {
+		t.Errorf("answer %s", got)
+	}
+	if strings.Contains(logs.String(), "a legacy server") || !strings.Contains(logs.String(), "answering the request") {
+		t.Errorf("log %q", logs.String())
+	}
+}
+
 // receiveWithin returns the next message, failing if none arrives in time.
 func receiveWithin(t *testing.T, tr Transport, d time.Duration) string {
 	t.Helper()

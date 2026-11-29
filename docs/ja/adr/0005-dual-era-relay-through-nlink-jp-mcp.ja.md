@@ -209,6 +209,8 @@ bytes」）を返してログに出す（Context 4 を直す）。壊れた JSON
 7. 実機の E2E とリリース前の独立検証を 1 回（この ADR に照らして）。
 8. リリース（minor: 0.6.0）。mcp-bridge のリリースの後に行う。
 
+> 追記（2026-11-29）: 旧方式の上流が新方式の探りを断ったことは、`httpwire.Tracker.IsEraProbe`（nlink-jp/mcp v0.4.0）で見分けてログに書く。中継は `"server/discover"` を自分で綴らない（組織 ADR-031 §4、issue nlink-jp/slack-mcp-extender#2）。
+
 ## Consequences
 
 - Slack が新方式に移っても、両対応のエージェントはそのままつながる。旧方式でも、仕様どおりのヘッダで話す。

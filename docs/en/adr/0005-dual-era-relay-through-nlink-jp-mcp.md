@@ -220,6 +220,8 @@ The points the independent pre-release pass found the design did not define were
 7. Real-peer E2E and one independent pre-release pass (against this ADR).
 8. Release (minor: 0.6.0), after mcp-bridge's release.
 
+> Note (2026-11-29): a legacy upstream's refusal of the era probe is told by `httpwire.Tracker.IsEraProbe` (nlink-jp/mcp v0.4.0) and logged as the fallback. The relay does not spell `"server/discover"` itself (organization ADR-031 §4, issue nlink-jp/slack-mcp-extender#2).
+
 ## Consequences
 
 - When Slack moves to the modern era, dual-era agents keep connecting. In the legacy era it speaks with the

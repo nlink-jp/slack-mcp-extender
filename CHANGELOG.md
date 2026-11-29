@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-11-29
+
 ### Changed
 
 - A legacy upstream's refusal of the era probe is told by nlink-jp/mcp's

@@ -220,7 +220,7 @@ The points the independent pre-release pass found the design did not define were
 7. Real-peer E2E and one independent pre-release pass (against this ADR).
 8. Release (minor: 0.6.0), after mcp-bridge's release.
 
-> Note (2026-11-29): a legacy upstream's refusal of the era probe is told by `httpwire.Tracker.IsEraProbe` (nlink-jp/mcp v0.4.0) and logged as the fallback. The relay does not spell `"server/discover"` itself (organization ADR-031 §4, issue nlink-jp/slack-mcp-extender#2).
+> Note (2026-11-29): a legacy upstream's refusal of the era probe is told by `httpwire.Tracker.IsEraProbe` (nlink-jp/mcp v0.4.0) and logged as the fallback. The relay does not spell `"server/discover"` itself (organization ADR-031 §4, issue nlink-jp/slack-mcp-extender#2). Should more than the `Tracker`'s limit of 1024 requests be outstanding, the probe's record is evicted and its refusal is logged as a failure; the answer delivered is the same, and only the log line differs.
 
 ## Consequences
 

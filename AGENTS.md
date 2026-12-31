@@ -43,7 +43,7 @@ runs transparency + containment-denial tests (no Slack side effects).
 Additionally set `SLACK_MCP_EXTENDER_E2E_CHANNEL` (channel ID) to run the
 posting test (real root + thread attachments).
 
-Go 1.25+. **No third-party dependencies** — the standard library,
+Go 1.27.5+. **No third-party dependencies** — the standard library,
 nlink-jp/pathguard and nlink-jp/mcp only.
 Module path: `github.com/nlink-jp/slack-mcp-extender`.
 
